@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "358630616697",
+    "project_id": "fcm-project-test-8f723",
+    "storage_bucket": "fcm-project-test-8f723.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:358630616697:android:1e74934e49ab226c0d6ea8",
+        "android_client_info": {
+          "package_name": "com.rojgaar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNkPlmfXL2UdQOMXEBnN2Um9F25PZyG1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

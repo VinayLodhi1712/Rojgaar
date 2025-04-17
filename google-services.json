@@ -1,0 +1,34 @@
+{
+  "project_info": {
+    "project_number": "115123821318",
+    "project_id": "expo-fcm-4ec66",
+    "storage_bucket": "expo-fcm-4ec66.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:115123821318:android:YOUR_APP_ID_HERE",
+        "android_client_info": {
+          "package_name": "com.yourcompany.rojgar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCReplaceWithYourApiKey"
+        }
+      ],
+      "services": {
+        "appinvitations": {
+          "status": 1
+        },
+        "analytics": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1
+        }
+      }
+    }
+  ]
+}

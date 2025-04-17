@@ -1,95 +1,244 @@
-import * as React from 'react';
-import { View } from 'react-native';
-import Animated, { FadeInUp, FadeOutDown, LayoutAnimationConfig } from 'react-native-reanimated';
-import { Info } from '~/lib/icons/Info';
-import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar';
-import { Button } from '~/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '~/components/ui/card';
-import { Progress } from '~/components/ui/progress';
-import { Text } from '~/components/ui/text';
-import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip';
+// app/index.tsx
+import React, { useEffect, useState } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Alert } from 'react-native';
+import { useRouter } from 'expo-router';
+import { 
+  registerForPushNotifications, 
+  setupNotificationListeners, 
+  checkAndRequestNotificationPermissions, 
+  getLastNotificationResponse,
+  sendTestNotification
+} from './Notifications';
 
-const GITHUB_AVATAR_URI =
-  'https://i.pinimg.com/originals/ef/a2/8d/efa28d18a04e7fa40ed49eeb0ab660db.jpg';
+export default function HomeScreen() {
+  const router = useRouter();
+  const [pushToken, setPushToken] = useState(null);
+  const [permissionStatus, setPermissionStatus] = useState<'granted' | 'denied' | null>(null);
+  
+  useEffect(() => {
+    // Check if app was opened from a notification
+    const checkLastNotification = async () => {
+      const lastNotification = await getLastNotificationResponse();
+      if (lastNotification) {
+        const data = lastNotification.notification.request.content.data;
+        console.log('App opened from notification:', data);
+        
+        // Handle navigation based on notification data
+        if (data.screen) {
+          router.push(data.screen);
+        }
+      }
+    };
+    
+    checkLastNotification();
+  }, []);
+  
+  useEffect(() => {
+    // Create a unique ID for this user
+    const generateUserId = () => {
+      return `user_${Math.random().toString(36).substring(2, 10)}`;
+    };
+    
+    const userId = generateUserId();
+    
+    // Check notification permissions first
+    const checkPermissions = async () => {
+      const hasPermission = await checkAndRequestNotificationPermissions();
+      setPermissionStatus(hasPermission ? 'granted' : 'denied');
+      
+      if (hasPermission) {
+        setupNotifications(userId);
+      } else {
+        console.log('Notification permissions not granted');
+      }
+    };
+    
+    // Register for notifications
+    const setupNotifications = async (userId: string) => {
+      try {
+        // Get token and register with userId
+        const token = await registerForPushNotifications(userId);
+        setPushToken(token);
+        
+        if (!token) {
+          console.log('Failed to get push token');
+          return;
+        }
+        
+        // Set up notification listeners
+        const unsubscribe = setupNotificationListeners(
+          // When notification received in foreground
+          (notification: any) => {
+            console.log('Notification received in foreground:', notification);
+            // You could show an in-app alert or custom UI here
+          },
+          // When user taps on notification
+          (response: { notification: { request: { content: { data: any; }; }; }; }) => {
+            const data = response.notification.request.content.data;
+            console.log('User tapped notification:', data);
+            
+            // Handle navigation based on notification data
+            if (data.screen) {
+              router.push(data.screen);
+            }
+          }
+        );
+        
+        // Clean up listeners on unmount
+        return unsubscribe;
+      } catch (error) {
+        console.error('Error setting up notifications:', error);
+        Alert.alert(
+          'Notification Error',
+          'There was a problem setting up notifications. Please try again later.'
+        );
+      }
+    };
+    
+    checkPermissions();
+  }, []);
+  
+  const handleContinue = () => {
+    // Navigate to language selection screen
+    router.push('/language-selection');
+  };
+  
+  const goToAdmin = () => {
+    // Navigate to notification admin screen
+    router.push('/AdminNotifications');
+  };
 
-export default function Screen() {
-  const [progress, setProgress] = React.useState(78);
+  const handleTestNotification = async () => {
+    try {
+      await sendTestNotification();
+      Alert.alert('Success', 'Test notification sent!');
+    } catch (error) {
+      console.error('Error sending test notification:', error);
+      Alert.alert('Error', 'Failed to send test notification');
+    }
+  };
 
-  function updateProgressValue() {
-    setProgress(Math.floor(Math.random() * 100));
-  }
   return (
-    <View className='flex-1 justify-center items-center gap-5 p-6 bg-secondary/30'>
-      <Card className='w-full max-w-sm p-6 rounded-2xl'>
-        <CardHeader className='items-center'>
-          <Avatar alt="Rick Sanchez's Avatar" className='w-24 h-24'>
-            <AvatarImage source={{ uri: GITHUB_AVATAR_URI }} />
-            <AvatarFallback>
-              <Text>RS</Text>
-            </AvatarFallback>
-          </Avatar>
-          <View className='p-3' />
-          <CardTitle className='pb-2 text-center'>Rick Sanchez</CardTitle>
-          <View className='flex-row'>
-            <CardDescription className='text-base font-semibold'>Scientist</CardDescription>
-            <Tooltip delayDuration={150}>
-              <TooltipTrigger className='px-2 pb-0.5 active:opacity-50'>
-                <Info size={14} strokeWidth={2.5} className='w-4 h-4 text-foreground/70' />
-              </TooltipTrigger>
-              <TooltipContent className='py-2 px-4 shadow'>
-                <Text className='native:text-lg'>Freelance</Text>
-              </TooltipContent>
-            </Tooltip>
-          </View>
-        </CardHeader>
-        <CardContent>
-          <View className='flex-row justify-around gap-3'>
-            <View className='items-center'>
-              <Text className='text-sm text-muted-foreground'>Dimension</Text>
-              <Text className='text-xl font-semibold'>C-137</Text>
-            </View>
-            <View className='items-center'>
-              <Text className='text-sm text-muted-foreground'>Age</Text>
-              <Text className='text-xl font-semibold'>70</Text>
-            </View>
-            <View className='items-center'>
-              <Text className='text-sm text-muted-foreground'>Species</Text>
-              <Text className='text-xl font-semibold'>Human</Text>
-            </View>
-          </View>
-        </CardContent>
-        <CardFooter className='flex-col gap-3 pb-0'>
-          <View className='flex-row items-center overflow-hidden'>
-            <Text className='text-sm text-muted-foreground'>Productivity:</Text>
-            <LayoutAnimationConfig skipEntering>
-              <Animated.View
-                key={progress}
-                entering={FadeInUp}
-                exiting={FadeOutDown}
-                className='w-11 items-center'
-              >
-                <Text className='text-sm font-bold text-sky-600'>{progress}%</Text>
-              </Animated.View>
-            </LayoutAnimationConfig>
-          </View>
-          <Progress value={progress} className='h-2' indicatorClassName='bg-sky-600' />
-          <View />
-          <Button
-            variant='outline'
-            className='shadow shadow-foreground/5'
-            onPress={updateProgressValue}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <View style={styles.logoContainer}>
+          <Text style={styles.logoText}>ROJGAR</Text>
+          <Text style={styles.taglineText}>Har Haat Kam</Text>
+        </View>
+        
+        {permissionStatus === 'denied' && (
+          <TouchableOpacity 
+            style={styles.permissionButton}
+            onPress={checkAndRequestNotificationPermissions}
           >
-            <Text>Update</Text>
-          </Button>
-        </CardFooter>
-      </Card>
-    </View>
+            <Text style={styles.permissionButtonText}>
+              Enable Notifications
+            </Text>
+          </TouchableOpacity>
+        )}
+        
+        <TouchableOpacity
+          style={styles.testNotificationButton}
+          onPress={handleTestNotification}
+        >
+          <Text style={styles.testNotificationText}>
+            Send Test Notification
+          </Text>
+        </TouchableOpacity>
+      </View>
+      
+      <View style={styles.bottomContainer}>
+        <TouchableOpacity
+          style={styles.adminButton}
+          onPress={goToAdmin}
+        >
+          <Text style={styles.adminButtonText}>Notification Admin</Text>
+        </TouchableOpacity>
+      
+        <TouchableOpacity
+          style={styles.continueButton}
+          onPress={handleContinue}
+        >
+          <Text style={styles.continueButtonText}>Get Started</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#6C5CE7',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  logoContainer: {
+    alignItems: 'center',
+  },
+  logoText: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: 'white',
+    letterSpacing: 2,
+  },
+  taglineText: {
+    fontSize: 18,
+    color: 'white',
+    marginTop: 8,
+  },
+  permissionButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginTop: 20,
+  },
+  permissionButtonText: {
+    color: 'white',
+    fontSize: 14,
+  },
+  testNotificationButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    marginTop: 20,
+  },
+  testNotificationText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  bottomContainer: {
+    padding: 20,
+    gap: 10,
+  },
+  adminButton: {
+    backgroundColor: '#FFD166',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  adminButtonText: {
+    color: '#333',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  continueButton: {
+    backgroundColor: 'white',
+    paddingVertical: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  continueButtonText: {
+    color: '#6C5CE7',
+    fontSize: 18,
+    fontWeight: '500',
+  },
+});
