@@ -4,10 +4,10 @@
     "slug": "rojgar-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/images/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#6C5CE7"
     },
@@ -19,27 +19,16 @@
       "bundleIdentifier": "com.yourcompany.rojgar"
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#6C5CE7"
-      },
       "package": "com.yourcompany.rojgar"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/notification-icon.png",
-          "color": "#6C5CE7",
-          "sounds": ["./assets/notification-sound.wav"]
-        }
-      ]
+      "expo-notifications",
+      "expo-font"
     ],
     "scheme": "rojgar",
-    "newArchEnabled": true,
-    "projectId": "your-expo-project-id"
+    "newArchEnabled": true
   }
 }

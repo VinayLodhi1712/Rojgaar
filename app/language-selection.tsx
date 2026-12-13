@@ -18,7 +18,7 @@ export default function LanguageSelectionScreen() {
   const router = useRouter();
   const [selectedLanguage, setSelectedLanguage] = React.useState('en');
 
-  const handleLanguageSelect = (langId) => {
+  const handleLanguageSelect = (langId: string) => {
     setSelectedLanguage(langId);
   };
 

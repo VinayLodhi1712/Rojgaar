@@ -7,7 +7,8 @@ import { useJobs } from "../../context/JobContext"
 export default function JobDetailsScreen() {
   const router = useRouter()
   const { id } = useLocalSearchParams()
-  const { getJobById, applyForJob } = useJobs()
+  const { getJobById, applyForJob, isSaved, hasApplied, saveJob } = useJobs()
+  const jobId = Array.isArray(id) ? id[0] : id
 
   // Get job details from context using the ID
   const jobDetails = getJobById(id as string)
@@ -36,10 +37,14 @@ export default function JobDetailsScreen() {
   }
 
   const handleApplyForJob = () => {
+    if (hasApplied(jobId)) {
+      router.push("/my-jobs")
+      return
+    }
     // Apply for the job
-    applyForJob(id as string)
+    applyForJob(jobId)
     // Navigate to success screen
-    router.push({ pathname: "/applied-success/[id]", params: { id: Array.isArray(id) ? id[0] : id } })
+    router.push({ pathname: "/applied-success/[id]", params: { id: jobId } })
   }
 
   return (
@@ -53,8 +58,8 @@ export default function JobDetailsScreen() {
           <TouchableOpacity style={styles.headerIcon}>
             <MaterialIcons name="share" size={24} color="white" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.headerIcon}>
-            <MaterialIcons name="favorite-border" size={24} color="white" />
+          <TouchableOpacity style={styles.headerIcon} onPress={() => saveJob(jobId)}>
+            <MaterialIcons name={isSaved(jobId) ? "bookmark" : "bookmark-border"} size={24} color="white" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.headerIcon}>
             <MaterialIcons name="notifications-none" size={24} color="white" />
@@ -164,7 +169,7 @@ export default function JobDetailsScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.applyButton} onPress={handleApplyForJob}>
-          <Text style={styles.applyButtonText}>Apply</Text>
+          <Text style={styles.applyButtonText}>{hasApplied(jobId) ? "View application" : "Apply now"}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

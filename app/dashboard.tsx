@@ -11,7 +11,7 @@ export default function DashboardScreen() {
       <View style={styles.header}>
         <Text style={styles.headerTitle}>ROJGAR</Text>
         <TouchableOpacity onPress={() => console.log("Notifications")}>
-          <Bell stroke="#333" width={24} height={24} />
+          <Bell color="#333" width={24} height={24} />
         </TouchableOpacity>
       </View>
 
@@ -22,7 +22,7 @@ export default function DashboardScreen() {
         </View>
 
         <View style={styles.searchBar}>
-          <MapPin stroke="#6C5CE7" width={20} height={20} />
+          <MapPin color="#6C5CE7" width={20} height={20} />
           <Text style={styles.searchText}>Search for jobs near you</Text>
         </View>
 
@@ -30,28 +30,28 @@ export default function DashboardScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoriesContainer}>
           <TouchableOpacity style={styles.categoryCard}>
             <View style={styles.categoryIcon}>
-              <Briefcase stroke="#fff" width={24} height={24} />
+              <Briefcase color="#fff" width={24} height={24} />
             </View>
             <Text style={styles.categoryTitle}>Construction</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.categoryCard}>
             <View style={[styles.categoryIcon, { backgroundColor: "#FF6B6B" }]}>
-              <Briefcase stroke="#fff" width={24} height={24} />
+              <Briefcase color="#fff" width={24} height={24} />
             </View>
             <Text style={styles.categoryTitle}>Farming</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.categoryCard}>
             <View style={[styles.categoryIcon, { backgroundColor: "#4ECDC4" }]}>
-              <Briefcase stroke="#fff" width={24} height={24} />
+              <Briefcase color="#fff" width={24} height={24} />
             </View>
             <Text style={styles.categoryTitle}>Factory</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.categoryCard}>
             <View style={[styles.categoryIcon, { backgroundColor: "#FFD166" }]}>
-              <Briefcase stroke="#fff" width={24} height={24} />
+              <Briefcase color="#fff" width={24} height={24} />
             </View>
             <Text style={styles.categoryTitle}>Delivery</Text>
           </TouchableOpacity>
@@ -89,12 +89,12 @@ export default function DashboardScreen() {
 
       <View style={styles.navbar}>
         <TouchableOpacity style={styles.navItem}>
-          <Briefcase stroke="#6C5CE7" width={24} height={24} />
+          <Briefcase color="#6C5CE7" width={24} height={24} />
           <Text style={[styles.navText, styles.navActive]}>Jobs</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.navItem}>
-          <User stroke="#999" width={24} height={24} />
+          <User color="#999" width={24} height={24} />
           <Text style={styles.navText}>Profile</Text>
         </TouchableOpacity>
       </View>

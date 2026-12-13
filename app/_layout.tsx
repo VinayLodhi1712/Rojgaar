@@ -10,7 +10,7 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import { Platform } from "react-native";
-import { PortalHost } from "@rn-primitives/portal";
+import PortalHost from "../components/PortalHost";
 import { JobProvider } from "~/context/JobContext";
 
 // Define the navigation themes
@@ -100,6 +100,8 @@ export default function RootLayout() {
               options={{ title: "Application Successful" }}
             />
             <Stack.Screen name="my-jobs" options={{ title: "My Jobs" }} />
+            <Stack.Screen name="updates" options={{ title: "Notifications" }} />
+            <Stack.Screen name="notification-settings" options={{ title: "Notification Settings" }} />
             <Stack.Screen name="experience" options={{ title: "Experience" }} />
             <Stack.Screen name="filter" options={{ title: "Filter Jobs" }} />
             <Stack.Screen name="job-category" options={{ title: "Job Category" }} />

@@ -2,14 +2,14 @@
 "use client"
 
 import * as React from "react"
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, FlatList, Image } from "react-native"
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, FlatList } from "react-native"
 import { useRouter } from "expo-router"
 import { MaterialIcons, Ionicons } from "@expo/vector-icons"
 import { useJobs } from "../context/JobContext"
 
 export default function MyJobsScreen() {
   const router = useRouter()
-  const { appliedJobs, scheduledJobs, savedJobs } = useJobs()
+  const { appliedJobs, scheduledJobs, savedJobs, saveJob } = useJobs()
   const [activeTab, setActiveTab] = React.useState("applied")
 
   const renderJobItem = ({ item }: { item: any }) => {
@@ -27,7 +27,7 @@ export default function MyJobsScreen() {
         <View style={styles.jobDetails}>
           <Text style={styles.jobTitle}>{item.title}</Text>
           <Text style={styles.companyName}>{item.company}</Text>
-          <Text style={styles.jobSalary}>₹ {item.salary}</Text>
+          <Text style={styles.jobSalary}>{item.salary}</Text>
 
           <View style={styles.locationRow}>
             <MaterialIcons name="location-on" size={12} color="#999" />
@@ -37,7 +37,7 @@ export default function MyJobsScreen() {
 
         <View style={styles.rightActions}>
           {isSavedTab ? (
-            <TouchableOpacity style={styles.heartButton}>
+            <TouchableOpacity style={styles.heartButton} onPress={() => saveJob(item.id)}>
               <Ionicons name="heart" size={20} color="#6C5CE7" />
             </TouchableOpacity>
           ) : item.interviewDate ? (
@@ -55,7 +55,7 @@ export default function MyJobsScreen() {
     if (activeTab === "applied") {
       return (
         <FlatList
-          data={appliedJobs.length > 0 ? appliedJobs : mockAppliedJobs}
+          data={appliedJobs}
           renderItem={renderJobItem}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.jobList}
@@ -69,7 +69,7 @@ export default function MyJobsScreen() {
     } else if (activeTab === "scheduled") {
       return (
         <FlatList
-          data={scheduledJobs.length > 0 ? scheduledJobs : mockScheduledJobs}
+          data={scheduledJobs}
           renderItem={renderJobItem}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.jobList}
@@ -83,7 +83,7 @@ export default function MyJobsScreen() {
     } else {
       return (
         <FlatList
-          data={savedJobs.length > 0 ? savedJobs : mockSavedJobs}
+          data={savedJobs}
           renderItem={renderJobItem}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.jobList}
@@ -158,76 +158,6 @@ export default function MyJobsScreen() {
     </SafeAreaView>
   )
 }
-
-// Mock data to match the screenshots
-const mockAppliedJobs = [
-  {
-    id: "1",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    interviewDate: "07 Feb 2022",
-    companyColor: "#FF6B00"
-  },
-  {
-    id: "2",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    interviewDate: "07 Feb 2022",
-    companyColor: "#FF6B00"
-  },
-  {
-    id: "3",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    interviewDate: "09 Feb 2022",
-    companyColor: "#FF6B00"
-  }
-]
-
-const mockScheduledJobs = [
-  {
-    id: "1",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    interviewDate: "07 Feb 2022",
-    companyColor: "#FF6B00"
-  }
-]
-
-const mockSavedJobs = [
-  {
-    id: "1",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    companyColor: "#FF6B00"
-  },
-  {
-    id: "2",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    companyColor: "#FF6B00"
-  },
-  {
-    id: "3",
-    title: "Delivery Executive",
-    company: "Swiggy",
-    salary: "20,000-30,000",
-    location: "Hadapsar, Pune",
-    companyColor: "#FF6B00"
-  }
-]
 
 const styles = StyleSheet.create({
   container: {
