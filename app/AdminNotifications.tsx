@@ -18,7 +18,7 @@ import {
   sendTestNotification, 
   getAllNotificationTokens, 
   sendPushNotificationViaExpo 
-} from "./Notifications";
+} from "../lib/notifications";
 
 // Define types
 type User = {

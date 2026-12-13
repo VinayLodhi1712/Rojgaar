@@ -15,7 +15,7 @@ export default function ProfileScreen() {
           <MaterialIcons name="arrow-back" size={24} color="white" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>My Profile</Text>
-        <TouchableOpacity style={styles.headerIcon}>
+        <TouchableOpacity style={styles.headerIcon} onPress={() => router.push("/updates")}>
           <MaterialIcons name="notifications-none" size={24} color="white" />
         </TouchableOpacity>
       </View>
@@ -117,6 +117,14 @@ export default function ProfileScreen() {
             </View>
           </View>
         </View>
+
+        <TouchableOpacity style={styles.settingsRow} onPress={() => router.push("/notification-settings")}>
+          <View style={styles.settingsCopy}>
+            <Text style={styles.settingsTitle}>Notification settings</Text>
+            <Text style={styles.settingsSubtitle}>Choose job alerts and updates</Text>
+          </View>
+          <MaterialIcons name="chevron-right" size={22} color="#7B8880" />
+        </TouchableOpacity>
 
         <TouchableOpacity style={styles.logoutButton}>
           <Text style={styles.logoutText}>LOGOUT</Text>
@@ -273,6 +281,29 @@ const styles = StyleSheet.create({
       elevation: 2,
       justifyContent: "center",
       alignItems: "center",
+    },
+    settingsRow: {
+      backgroundColor: "white",
+      borderRadius: 10,
+      paddingHorizontal: 15,
+      paddingVertical: 13,
+      marginBottom: 15,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    settingsCopy: {
+      flex: 1,
+    },
+    settingsTitle: {
+      fontSize: 14,
+      fontWeight: "600",
+      color: "#333",
+    },
+    settingsSubtitle: {
+      fontSize: 12,
+      color: "#7B8880",
+      marginTop: 3,
     },
     logoutText: {
       fontSize: 14,
